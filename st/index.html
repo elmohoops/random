@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vanguards Basketball Graphics</title>
+
+    <style>
+        body {
+            background-color: #181818;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #FFB81C;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 440px));
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .graphic {
+            background-color: #262626;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        img {
+            width: 440px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: auto;
+        }
+
+        a {
+            color: #FFB81C;
+            display: inline-block;
+            margin-top: 12px;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Vanguards Basketball</h1>
+    <h2>2026–2027 Digital Display Graphics</h2>
+
+    <p>Click a download link, or right-click and select
+       "Save Link As..."</p>
+
+    <div class="gallery" id="gallery"></div>
+
+    <script>
+        const graphics = [
+            ["Vanguards Welcome", "2627_00_VanguardsWelcome.png"],
+            ["Longevity", "2627_01_Longevity.png"],
+            ["Hercules Burgers", "2627_02_Hercules.png"],
+            ["Poole, Foster & Dul", "2627_03_PFD.png"],
+            ["FindSwag", "2627_04_FindSwag.png"],
+            ["Open Doorways", "2627_05_OpenDoorways.png"],
+            ["Lamppost Pizza", "2627_06_Lamppost.png"],
+            ["Elite Plumbing", "2627_07_ElitePlumbing.png"],
+            ["Yorke", "2627_08_Yorke.png"]
+        ];
+
+        const gallery = document.getElementById("gallery");
+
+        graphics.forEach(([name, filename]) => {
+            gallery.innerHTML += `
+                <div class="graphic">
+                    <h3>${name}</h3>
+                    <img src="${filename}" alt="${name}">
+                    <a href="${filename}" download="${filename}">
+                        Download PNG
+                    </a>
+                </div>
+            `;
+        });
+    </script>
+
+</body>
+</html>
